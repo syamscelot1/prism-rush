@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM RUSH — a neon arcade harvest</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="PRISM RUSH: collect prisms, dash through seekers, survive the waves"></canvas>
+
+<!-- HUD: score across the top, lives in the top-right corner, wave top-left. -->
+<div id="hud">
+  <div id="topbar">
+    <div id="waveBox">
+      <div id="wave">WAVE 1 — FIRST LIGHT</div>
+      <div id="quotaBar"><div id="quotaFill"></div></div>
+      <div id="quotaText">PRISMS 0/8</div>
+    </div>
+    <div id="scoreBox">
+      <div id="scoreLabel">SCORE</div>
+      <div id="score">000000</div>
+      <div id="hi">HI 000000</div>
+    </div>
+    <div id="livesBox">
+      <div id="livesLabel">SHIPS</div>
+      <div id="lives"></div>
+    </div>
+  </div>
+
+  <div id="combo" class="hidden">
+    <div id="comboText">COMBO x1 — 0 CHAIN</div>
+    <div id="comboBar"><div id="comboFill"></div></div>
+  </div>
+
+  <div id="dashBox">
+    <div id="dashText">DASH READY — SPACE / CLICK</div>
+    <div id="dashBar"><div id="dashFill" class="ready"></div></div>
+    <div id="powerups"></div>
+  </div>
+
+  <div id="banner" class="hidden">
+    <div id="bannerTitle"></div>
+    <div id="bannerSub"></div>
+  </div>
+
+  <div id="hint">WASD / ARROWS — FLY &nbsp;•&nbsp; SPACE / CLICK — DASH &nbsp;•&nbsp; P — PAUSE &nbsp;•&nbsp; R — RESTART</div>
+</div>
+
+<div id="floatLayer"></div>
+<div id="flash"></div>
+
+<!-- Title screen -->
+<div id="title" class="overlay">
+  <div class="panel">
+    <div class="gameTitle">PRISM<span> RUSH</span></div>
+    <div class="tagline">HARVEST THE PRISMS. DASH THROUGH THE SEEKERS.<br>SURVIVE THE WAVES.</div>
+    <div class="rules">
+      <div><b class="gold">◆</b> Collect prisms — chain them for a combo multiplier up to <b>x5</b></div>
+      <div><b class="hot">◆</b> A prism near a seeker is <b>HOT</b> — worth double. Risk pays.</div>
+      <div><b class="red">◆</b> Seekers chase you. <b>Dash through one</b> to destroy it (+50).</div>
+      <div><b class="cyan">◆</b> A seeker that brushes past without touching you: <b>NEAR MISS +25</b>.</div>
+      <div><b class="purple">◆</b> Later waves add orbiters and void mines. Clear the prism quota to advance.</div>
+    </div>
+    <div class="best" id="best">A NEW ARCADE — FIRST RUN</div>
+    <div class="start">CLICK OR PRESS ENTER TO START</div>
+  </div>
+</div>
+
+<!-- Game over screen -->
+<div id="over" class="overlay hidden">
+  <div class="panel">
+    <div class="gameOverTitle">GAME OVER</div>
+    <div id="deathReason" class="deathReason"></div>
+    <div class="finalRow"><span>FINAL SCORE</span><span id="finalScore">000000</span></div>
+    <div class="finalRow"><span>WAVE REACHED</span><span id="finalWave">WAVE 1</span></div>
+    <div class="finalRow"><span>BEST COMBO</span><span id="finalCombo">BEST COMBO x1</span></div>
+    <div class="start">PRESS R OR CLICK TO PLAY AGAIN</div>
+  </div>
+</div>
+
+<!-- Pause screen -->
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <div class="gameOverTitle">PAUSED</div>
+    <div class="start">PRESS P TO RESUME</div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
